@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Dashboard</title>
+    </head>
+    <body>
+        <h1 id="welcome">welcome to the Dashboard</h1>
+        <p>User: <span id="username"></span></p>
+        <p>Email: <span id="email"></span></p>
+
+        <script>
+            const token = localStorage.getItem ('auth_token');
+            if (!token){
+                document.body.innerHTML = "Not logged in";
+            } else{
+                const user = JSON.parse(atob(token.split('.')[1]));
+                document.getElementById('username').innerText = user.name;
+                document.getElementById('email').innerText = user.email;
+            }
+        </script>
+    </body>
+</html>
